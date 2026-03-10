@@ -635,42 +635,11 @@ export default function App() {
           </Alert>
         )}
 
-        <Paper variant="outlined" sx={{ p: 1.5, mb: 2 }}>
-          <Typography variant="subtitle2">Now Playing</Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-            {playerTrack
-              ? `${playerTrack.track_name} - ${formatArtists(playerTrack.artists)}`
-              : 'Choose a track and click play.'}
-          </Typography>
-
-          <Box
-            ref={playerHostRef}
-            sx={{
-              minHeight: 80,
-              '& iframe': {
-                border: 0,
-              },
-            }}
-          />
-
-          {!playerReady && (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-              {iframeApiLoaded ? 'Choose a track to start playback.' : 'Loading Spotify player...'}
-            </Typography>
-          )}
-
-          {playerError && (
-            <Typography variant="caption" color="error" sx={{ display: 'block', mt: 0.5 }}>
-              {playerError}
-            </Typography>
-          )}
-        </Paper>
-
         <Box
           sx={{
             display: 'grid',
             gap: 2,
-            alignItems: 'start',
+            alignItems: 'stretch',
             gridTemplateColumns: {
               xs: '1fr',
               lg: '360px minmax(0, 1fr)',
@@ -692,7 +661,50 @@ export default function App() {
             />
           </Box>
 
-          <Paper variant="outlined" sx={{ p: 0 }}>
+          <Paper
+            variant="outlined"
+            sx={{
+              p: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              minHeight: 0,
+              height: { xs: 'auto', lg: 'calc(100vh - 32px)' },
+              position: { xs: 'static', lg: 'sticky' },
+              top: { lg: 16 },
+              overflow: 'hidden',
+            }}
+          >
+            <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
+              <Typography variant="subtitle2">Now Playing</Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
+                {playerTrack
+                  ? `${playerTrack.track_name} - ${formatArtists(playerTrack.artists)}`
+                  : 'Choose a track and click play.'}
+              </Typography>
+
+              <Box
+                ref={playerHostRef}
+                sx={{
+                  minHeight: 80,
+                  '& iframe': {
+                    border: 0,
+                  },
+                }}
+              />
+
+              {!playerReady && (
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+                  {iframeApiLoaded ? 'Choose a track to start playback.' : 'Loading Spotify player...'}
+                </Typography>
+              )}
+
+              {playerError && (
+                <Typography variant="caption" color="error" sx={{ display: 'block', mt: 0.5 }}>
+                  {playerError}
+                </Typography>
+              )}
+            </Box>
+
             <Tabs
               value={activeTab}
               onChange={(_, next) => setActiveTab(next)}
@@ -703,7 +715,7 @@ export default function App() {
               <Tab label={`Loved Tracks (${lovedTracks.length})`} value="loved" />
             </Tabs>
 
-            <Box sx={{ p: 2 }}>
+            <Box sx={{ p: 2, flex: 1, minHeight: 0, overflowY: { xs: 'visible', lg: 'auto' } }}>
               {activeTab === 'results' ? (
                 <Box>
                   <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
