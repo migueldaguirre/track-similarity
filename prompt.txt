@@ -1,0 +1,308 @@
+Build a prototype web application for exploring a Spotify tracks dataset stored in Supabase.
+
+Use React for the frontend and use Google Material Design components for the UI. Prefer a clean Material-style interface with compact spacing and practical usability over decorative styling.
+
+Core goal
+
+The app should let a user filter tracks by genre, mode, several audio-feature ranges, and tempo, then display the top 20 matching tracks ranked by popularity.
+
+The user should also be able to mark tracks as “loved” using a star icon and view those loved tracks in a separate section.
+
+Data source
+
+The dataset is stored in Supabase in a table named YOUR_TABLE_NAME_HERE.
+
+The table contains about 114,000 rows.
+
+Assume the column names match these field names exactly:
+
+track_id
+
+artists
+
+album_name
+
+track_name
+
+popularity
+
+duration_ms
+
+explicit
+
+danceability
+
+energy
+
+key
+
+loudness
+
+mode
+
+speechiness
+
+acousticness
+
+instrumentalness
+
+liveness
+
+valence
+
+tempo
+
+time_signature
+
+track_genre
+
+Important:
+
+mode = 0 means Minor
+
+mode = 1 means Major
+
+Do not load the entire dataset into the client. Because the table has 114k rows, filtering should be executed through Supabase queries, and the app should fetch only the needed rows.
+
+Functional requirements
+1. Filter panel
+
+Create a filter panel using Material components.
+
+It should include:
+
+Genre
+
+A single-select dropdown
+
+Values come from track_genre
+
+Default value: All genres
+
+Mode
+
+A control with these options:
+
+Any
+
+Minor
+
+Major
+
+Audio feature range controls
+
+Provide min/max interval controls for each of these 0-to-1 fields:
+
+danceability
+
+energy
+
+speechiness
+
+acousticness
+
+instrumentalness
+
+liveness
+
+valence
+
+Each should default to the full range:
+
+min = 0.0
+
+max = 1.0
+
+Use a Material-style range UI. If the component library does not provide a true dual-thumb slider directly, implement a clean workaround that still clearly represents a min and max value.
+
+Tempo
+
+A separate min/max range control for tempo
+
+Show the currently selected BPM interval
+
+Use either:
+
+the actual dataset min/max tempo values, if practical to fetch
+
+or a reasonable fixed BPM range for the prototype
+
+2. Filter actions
+
+Include:
+
+an Apply Filters button
+
+a Reset Filters button
+
+The app should not query on every tiny slider movement unless that is handled efficiently. Prefer updating local filter state first, then querying when the user clicks Apply Filters.
+
+3. Filtering logic
+
+A track matches only if it satisfies all selected filters:
+
+matches selected genre, unless genre is All genres
+
+matches selected mode, unless mode is Any
+
+falls within every selected min/max audio-feature interval
+
+falls within the selected tempo interval
+
+4. Query behavior
+
+Run filtering in Supabase.
+
+When the user applies filters:
+
+fetch only matching rows
+
+sort by popularity descending
+
+use a stable secondary sort if needed
+
+return only the top 20 matching rows
+
+Do not fetch the full dataset into the browser.
+
+5. Results display
+
+Display the results as a compact vertical list using Material Design styling.
+
+The result items should feel like narrow row-cards, visually closer to table rows than large cards:
+
+compact height
+
+minimal padding
+
+easy to scan
+
+suitable for showing many rows
+
+Each result row should show:
+
+Artist(s)
+
+Track Name
+
+Album
+
+a Play icon action
+
+a Star icon action
+
+For artists, the raw data may be separated by ;. Display artists in a more readable format, such as comma-separated text.
+
+6. Play icon behavior
+
+The Play icon should open the Spotify track URL in a new tab.
+
+The URL format is:
+
+https://open.spotify.com/track/{track_id}
+
+For now, this is just an external link. Later I may replace this with a Spotify API integration.
+
+7. Loved tracks
+
+Each result row should include a Star icon that toggles loved/unloved state.
+
+Loved tracks should appear in a separate section titled Loved Tracks.
+
+Requirements:
+
+loved tracks are stored in client state only
+
+no persistence is required for now
+
+tracks should be uniquely identified by track_id
+
+loved tracks should not be duplicated
+
+the Loved Tracks section should remain visible independently of the current filter results
+
+the same compact row-card style should be used there too
+
+UX requirements
+
+Include:
+
+a loading state while Supabase queries are running
+
+a clear empty-state message when no tracks match the current filters
+
+a small summary such as:
+
+“Showing 20 of X matching tracks”
+
+or equivalent, if total count is available efficiently
+
+Scope constraints
+
+For this prototype:
+
+no authentication required
+
+no persistence for loved tracks
+
+no backend other than Supabase
+
+no text search in v1
+
+no pagination in v1
+
+no need to expose unused fields such as duration_ms, explicit, key, loudness, or time_signature
+
+UI and design requirements
+
+Use Google Material Design components throughout.
+
+Target a UI that is:
+
+clean
+
+compact
+
+practical
+
+easy to scan
+
+more like a data exploration tool than a marketing page
+
+Suggested structure:
+
+top app bar or title area
+
+filter panel
+
+results section
+
+loved tracks section
+
+Prefer responsive layout, but desktop-first is acceptable for the prototype.
+
+Technical expectations
+
+Please generate:
+
+the React UI
+
+Supabase query logic
+
+state management for filters and loved tracks
+
+Material-based layout and controls
+
+clear component structure
+
+Use sensible separation of concerns and readable code.
+
+If needed, include placeholders or TODO notes for:
+
+Supabase credentials
+
+exact table name
+
+future Spotify API integration
+
+Do not invent features beyond this scope unless they directly support the prototype.
